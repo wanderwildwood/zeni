@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -35,6 +36,7 @@ fun EInkDialog(
         usePlatformDefaultWidth = false,
     )
     Dialog(onDismissRequest = onDismiss, properties = fixed) {
+        val tallest = dialogWindowHeight()
         DarkModeWindow()
         NoDialogDim()
         Surface(
@@ -42,9 +44,16 @@ fun EInkDialog(
             contentColor = MaterialTheme.colorScheme.onSurface,
             border = BorderStroke(2.dp, MaterialTheme.colorScheme.onSurface),
             shape = RoundedCornerShape(12.dp),
+            // Never taller than the dialog's window. Compose lays the panel out against the whole
+            // screen, while Android gives the window the screen less its bars (Android's
+            // WindowManager.currentWindowMetrics, in DialogWindowHeight.android.kt): a long dialog
+            // came out taller than its window, and its rim's top and bottom fell outside it. By day
+            // they still showed, drawn into the window's shadow margin; in dark mode, which turns
+            // only the window itself, they were cut off.
             modifier = Modifier
                 .padding(horizontal = 20.dp)
-                .fillMaxWidth(),
+                .fillMaxWidth()
+                .heightIn(max = tallest),
         ) {
             // A dialog is its own window: its armed rows need a scope of their own.
             ArmedScope(Modifier.fillMaxWidth()) {
