@@ -44,9 +44,23 @@ inline fun <T> Modifier.ifNotNull(
     this
 }
 
+/**
+ * PagedColumn's blank tail item, known by its contentType (the same string as in PagedColumn.kt,
+ * which keeps it private). The tail is not a row: since 1 Dec 2026 every PagedColumn list ends in it.
+ */
+private const val PAGED_COLUMN_TAIL = "paged-column-tail"
+
+/**
+ * True when the last real row is in view: the last item, or the item before PagedColumn's blank
+ * tail once the tail is in view (the tail only shows once the last row is on the page). A list
+ * with no rows yet, or only its first, has not reached the bottom.
+ */
 fun LazyListState.reachedBottom(): Boolean {
-    val lastVisibleItem = this.layoutInfo.visibleItemsInfo.lastOrNull()
-    return lastVisibleItem?.index != 0 && lastVisibleItem?.index == this.layoutInfo.totalItemsCount - 1
+    val info = this.layoutInfo
+    val last = info.visibleItemsInfo.lastOrNull() ?: return false
+    val tailShown = last.contentType == PAGED_COLUMN_TAIL
+    val lastRow = if (tailShown) last.index - 1 else last.index
+    return lastRow > 0 && (tailShown || last.index == info.totalItemsCount - 1)
 }
 
 @Composable
