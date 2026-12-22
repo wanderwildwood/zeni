@@ -158,7 +158,7 @@ fun EnterRecoveryPhraseScreen(
             contentPadding = PaddingValues(4.dp),
             space = 6,
             modifier = Modifier
-                .padding(end = 8.dp)
+                .padding(end = 2.dp)
                 .weight(1f)
         ) {
             val recoveryPhrase by viewModel.recoveryPhrase.collectAsStateWithLifecycle()
@@ -438,7 +438,9 @@ fun PhraseWord(
     onClick: () -> Unit = {}
 ) {
     GreenRow(
-        space = 4,
+        // Narrow gaps: each cell must hold an 8-letter word whole in a wide font (102 px in a 0.6 em
+        // face at 16 sp), beside a two-digit number.
+        space = 2,
         padding = 0,
         modifier = Modifier.then(modifier),
         verticalAlignment = Alignment.CenterVertically
@@ -446,7 +448,7 @@ fun PhraseWord(
         Text(
             text = "$index",
             color = green,
-            modifier = Modifier.width(24.dp),
+            modifier = Modifier.width(20.dp),
             textAlign = TextAlign.End,
             style = labelLarge
         )
@@ -464,9 +466,9 @@ fun PhraseWord(
                 text = word,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                letterSpacing = 0.sp,
                 modifier = Modifier
-                    // 3 dp: an 8-letter word fits whole in a wide font.
-                    .padding(horizontal = 3.dp, vertical = 6.dp)
+                    .padding(horizontal = 1.dp, vertical = 6.dp)
                     .background(md_theme_brandSurface)
             )
         }
