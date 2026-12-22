@@ -107,8 +107,8 @@ fun SettingsItem(
 val SettingsRowPadding = PaddingValues(vertical = 14.dp)
 
 /**
- * A settings row's label: the house row's 18 sp. Regular weight: MMD's Lato Medium reads as
- * zeni's regular cut, and zeni's "Medium" is its semi-bold, heavier than the other apps' rows.
+ * A settings row's label: the house row's 18 sp. Regular weight, so it is
+ * no heavier than the other apps' rows.
  */
 val SettingsRowTitle: TextStyle
     @Composable get() = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal)

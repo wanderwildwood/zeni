@@ -11,25 +11,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import blockstream_green.common.generated.resources.Res
-import blockstream_green.common.generated.resources.lato_bold
-import blockstream_green.common.generated.resources.lato_regular
-import blockstream_green.common.generated.resources.lato_semi_bold
 import blockstream_green.common.generated.resources.monospace_bold
 import blockstream_green.common.generated.resources.monospace_regular
 import org.jetbrains.compose.resources.Font
 
-@Composable
-// MMD's Lato in place of Inter. Thin and extra-light map to regular: the e-ink panel loses
-// the thin end of every stroke, so nothing on this screen is set lighter than regular.
-fun InterFont() = FontFamily(
-    Font(Res.font.lato_regular, FontWeight.Normal),
-    Font(Res.font.lato_regular, FontWeight.Thin),
-    Font(Res.font.lato_regular, FontWeight.ExtraLight),
-    Font(Res.font.lato_regular, FontWeight.Light),
-    Font(Res.font.lato_semi_bold, FontWeight.Medium),
-    Font(Res.font.lato_semi_bold, FontWeight.SemiBold),
-    Font(Res.font.lato_bold, FontWeight.Bold),
-)
+/** The phone's own font, in place of Green's Inter: Roboto on the Kompakt, or whatever the person has set. */
+fun InterFont(): FontFamily = FontFamily.Default
 
 @Composable
 @Stable
@@ -55,7 +42,7 @@ fun copyTextStyle(
  * Nothing smaller than 16 sp (Mudita's review, 4 Nov 2026, and STYLE.md; the same floor as
  * shared-housetype's houseTypography, which the MMD-themed apps use). Helper text measured 22 px
  * on the Kompakt, and Mudita asks for at least 24 px. The Kompakt draws at 213 dpi, so a 14 sp
- * line of Lato is 22.4 px tall and 16 sp is 25.6 px. zeni keeps Green's own scale, so its six
+ * line of Roboto is 21.8 px tall and 16 sp is 24.9 px. zeni keeps Green's own scale, so its six
  * small steps (bodyLarge, bodyMedium, bodySmall and the three labels, 14 and 15 sp) are raised
  * to the floor here, with line heights of at least 1.2 times the size so nothing clips.
  */

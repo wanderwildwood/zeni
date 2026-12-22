@@ -465,7 +465,8 @@ fun PhraseWord(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
-                    .padding(horizontal = 8.dp, vertical = 6.dp)
+                    // 3 dp: an 8-letter word fits whole in a wide font.
+                    .padding(horizontal = 3.dp, vertical = 6.dp)
                     .background(md_theme_brandSurface)
             )
         }

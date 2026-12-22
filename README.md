@@ -1,6 +1,6 @@
 # 銭 zeni — Bitcoin
 
-A Bitcoin wallet for an E Ink phone. Black on white, Lato, nothing that slides.
+A Bitcoin wallet for an E Ink phone. Black on white, the phone's own font, nothing that slides.
 
 *Zeni* is the old word for a coin: small money, the kind you hand across.
 
@@ -36,7 +36,7 @@ What is mine is how it looks on this screen, and what it leaves out.
 on-chain singlesig wallet. Its default Electrum server, its prices and its explorer links are
 public services not run by the wallet's original maker (see Privacy).
 
-**Black and white**, Lato in place of Inter, solid text, a plain price chart. Dark mode is a
+**Black and white**, the phone's own font in place of Inter, solid text, a plain price chart. Dark mode is a
 switch in Settings, and the app also follows the phone's own dark setting. No animations:
 every transition and every Rive drawing is gone, because a moving picture on this panel is a
 smear.
@@ -143,6 +143,6 @@ About, Licenses; Privacy and Terms are there too ([PRIVACY.md](PRIVACY.md), [TER
 Green is © Blockstream Corporation Inc. and contributors; zeni is a fork of it, and their
 copyright and license stay with every part that is theirs. Blockstream's names and logo belong to
 Blockstream and are not used here as this app's own; this app is not affiliated with or endorsed
-by Blockstream. Lato is © Łukasz Dziedzic, SIL Open Font License 1.1 ([LICENSES/OFL-1.1.txt](LICENSES/OFL-1.1.txt)).
+by Blockstream. Lato, which comes inside Mudita's MMD library, is © Łukasz Dziedzic, SIL Open Font License 1.1 ([LICENSES/OFL-1.1.txt](LICENSES/OFL-1.1.txt)).
 
 Copyright © wander wildwood for the parts that are mine.
