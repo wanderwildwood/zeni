@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -130,6 +131,16 @@ fun WalletsScreen(
         ) {
 
             val lazyListState = rememberLazyListState()
+
+            // The price card is there before the wallets are read, and the list keeps its place by it: the
+            // wallets would come in above the top of the page, out of sight. So it starts at its top once.
+            var startedAtTop by rememberSaveable { mutableStateOf(false) }
+            LaunchedEffect(allWallets.isNullOrEmpty()) {
+                if (!startedAtTop && !allWallets.isNullOrEmpty()) {
+                    lazyListState.scrollToItem(0)
+                    startedAtTop = true
+                }
+            }
 
             LaunchedEffect(lazyListState.isScrollInProgress) {
                 if (lazyListState.isScrollInProgress) {
