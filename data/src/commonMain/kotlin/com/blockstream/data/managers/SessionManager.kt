@@ -40,6 +40,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.decodeFromJsonElement
 import kotlin.properties.Delegates
+import kotlin.time.Clock
 
 class SessionManager constructor(
     private val appInfo: AppInfo,
@@ -111,6 +112,10 @@ class SessionManager constructor(
 
     private var timeoutTimers = mutableListOf<Timer>()
 
+    /** The sessions open when the app was left, each with its own limit in milliseconds, and when that was. */
+    private var leftOpen = listOf<Pair<GdkSession, Long>>()
+    private var leftAt = 0L
+
     val pendingUri: MutableStateFlow<String?> = MutableStateFlow(null)
 
     private val _connectionChangeEvent = MutableSharedFlow<Unit>(replay = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST).also {
@@ -135,10 +140,21 @@ class SessionManager constructor(
                 timeoutTimers.forEach { it.cancel() }
                 timeoutTimers.clear()
 
+                // The timers stand still while the phone sleeps or has the app paused, so the time away
+                // is looked at too, before the wallet is used again.
+                val now = Clock.System.now().toEpochMilliseconds()
+                leftOpen.filter { (session, limit) -> session.isConnected && isTimeUp(leftAt, now, limit) }.forEach { (session, _) ->
+                    logger.d { "Away longer than the session's limit, disconnecting..." }
+                    session.disconnectAsync(reason = LogoutReason.AUTO_LOGOUT_TIMEOUT)
+                }
+                leftOpen = listOf()
+
                 startTorNetworkSessionIfNeeded()
             } else {
+                if (leftOpen.isEmpty()) leftAt = Clock.System.now().toEpochMilliseconds()
                 for (session in gdkSessions.filter { it.isConnected }) {
                     val sessionTimeout = (session.getSettings(null)?.altimeout ?: 1) * 60 * 1000L
+                    leftOpen = leftOpen + (session to sessionTimeout)
 
                     logger.d { "Set timeout after ${sessionTimeout / 1000}..." }
                     timeoutTimers += Timer(sessionTimeout) {
@@ -365,3 +381,6 @@ class SessionManager constructor(
 
     companion object : Loggable()
 }
+
+/** Whether [limit] has passed since [left]. A clock set back since then says nothing, so it counts as passed. */
+internal fun isTimeUp(left: Long, now: Long, limit: Long): Boolean = now < left || now - left >= limit
