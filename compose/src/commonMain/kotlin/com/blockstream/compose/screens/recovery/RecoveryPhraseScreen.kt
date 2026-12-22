@@ -172,7 +172,7 @@ internal fun WordItem(index: Int, word: String) {
             modifier = Modifier
                 .constrainAs(indexRef) {
                     // Small margins: a third of the screen must hold an 8-letter word whole in a wide font.
-                    start.linkTo(parent.start, margin = 6.dp)
+                    start.linkTo(parent.start, margin = 3.dp)
                     baseline.linkTo(wordRef.baseline)
                 }
         )
@@ -184,7 +184,7 @@ internal fun WordItem(index: Int, word: String) {
             textAlign = TextAlign.Start,
             modifier = Modifier
                 .constrainAs(wordRef) {
-                    start.linkTo(indexRef.end, margin = 4.dp)
+                    start.linkTo(indexRef.end, margin = 2.dp)
                     end.linkTo(parent.end)
                     width = Dimension.fillToConstraints
                 }
