@@ -145,12 +145,16 @@ fun AppScaffold(
     Scaffold(
         // modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            GreenTopAppBar(
-                hasBackStack = currentBackStack.size > 2,
-                scrollBehavior = scrollBehavior,
-                navData = navData,
-                goBack = goBack
-            )
+            // zeni: the 3dp line Mudita's own apps draw under a title.
+            Column {
+                GreenTopAppBar(
+                    hasBackStack = currentBackStack.size > 2,
+                    scrollBehavior = scrollBehavior,
+                    navData = navData,
+                    goBack = goBack
+                )
+                if (navData.isVisible) androidx.compose.material3.HorizontalDivider(thickness = 3.dp, color = Color.Black)
+            }
         }, snackbarHost = {
             snackbarHostState?.also {
                 SnackbarHost(
