@@ -1,6 +1,6 @@
 # Bitcoin (zeni) — Terms of Use
 
-Version 0.1.6. Last reviewed 5 November 2026.
+Last updated 29 December 2026.
 
 ## What this is
 
