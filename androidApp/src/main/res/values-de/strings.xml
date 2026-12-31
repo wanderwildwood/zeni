@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!-- Static -->
+  <string name="default_notification_channel_name" translatable="true">Benachrichtigungen</string>
+  <!-- zeni: the line under the price on Glance's lock-screen panel, e.g. "+1.2%" -->
+  <string name="zeni_lock_price_change">Bitcoin  %1$s an einem Tag</string>
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+</resources>
