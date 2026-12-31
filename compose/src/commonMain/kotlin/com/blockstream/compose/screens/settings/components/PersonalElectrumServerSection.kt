@@ -50,14 +50,14 @@ fun PersonalElectrumServerSection(
             padding = 0,
             modifier = Modifier.fillMaxWidth()
         ) {
-            SettingSwitch(
+            PlainSwitchRow(
                 title = stringResource(Res.string.id_enable_tls),
                 checked = personalElectrumServerTlsEnabled,
                 onCheckedChange = autoSaveOnBooleanChange(viewModel.personalElectrumServerTlsEnabled),
                 testTag = "tls_switch"
             )
 
-            SettingsItem(
+            PlainSettingRow(
                 title = stringResource(Res.string.id_bitcoin_electrum_server),
                 content = {
                     MmdTextField(
@@ -102,7 +102,7 @@ fun PersonalElectrumServerSection(
             )
 
             if (testnetEnabled) {
-                SettingsItem(
+                PlainSettingRow(
                     title = stringResource(Res.string.id_testnet_electrum_server),
                     content = {
                         MmdTextField(

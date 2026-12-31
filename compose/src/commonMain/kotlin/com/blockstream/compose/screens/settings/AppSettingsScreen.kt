@@ -99,14 +99,14 @@ import com.blockstream.compose.models.settings.AppSettingsViewModelAbstract.Comp
 import com.blockstream.compose.models.settings.AppSettingsViewModelAbstract.Companion.SCAN_GAP_LIMIT_MIN
 import com.blockstream.compose.models.settings.AppSettingsViewModelPreview
 import com.blockstream.compose.screens.settings.components.PersonalElectrumServerSection
-import com.blockstream.compose.screens.settings.components.SettingSwitch
+import com.blockstream.compose.screens.settings.components.PlainSettingRow
+import com.blockstream.compose.screens.settings.components.PlainSwitchRow
 import com.blockstream.compose.glance.glanceInstalled
 import com.blockstream.compose.glance.lockScreenPriceOn
 import com.blockstream.compose.glance.setLockScreenPriceOn
 import blockstream_green.common.generated.resources.zeni_price_on_lock_screen
 import blockstream_green.common.generated.resources.zeni_price_on_lock_screen_detail
 import blockstream_green.common.generated.resources.zeni_settings_dark
-import com.blockstream.compose.screens.settings.components.SettingsItem
 import com.blockstream.compose.screens.settings.components.SettingsHeading
 import com.blockstream.compose.screens.settings.components.SettingsRowValue
 import com.blockstream.compose.sheets.LanguagePickerBottomSheet
@@ -207,7 +207,7 @@ fun AppSettingsScreen(
             contentPadding = PagedListPadding,
         ) {
             item(key = "tor") {
-                SettingSwitch(
+                PlainSwitchRow(
                     title = stringResource(Res.string.id_connect_with_tor),
                     subtitle = stringResource(Res.string.id_private_but_less_stable),
                     checked = torEnabled,
@@ -217,9 +217,10 @@ fun AppSettingsScreen(
             }
 
             item(key = "proxy") {
-                SettingSwitch(
+                PlainSwitchRow(
                     title = stringResource(Res.string.id_connect_through_a_proxy),
-                    subtitle = stringResource(Res.string.id_custom_network_route),
+                    // Said once the proxy is switched on, above its address field.
+                    subtitle = if (proxyEnabled) stringResource(Res.string.id_custom_network_route) else null,
                     checked = proxyEnabled,
                     onCheckedChange = autoSaveOnBooleanChange(viewModel.proxyEnabled),
                     testTag = "proxy_switch"
@@ -228,7 +229,7 @@ fun AppSettingsScreen(
 
             if (proxyEnabled) {
                 item(key = "proxy_url") {
-                    SettingsItem(
+                    PlainSettingRow(
                         title = stringResource(Res.string.id_server_ip_and_port_ipport),
                         content = {
                             MmdTextField(
@@ -270,7 +271,7 @@ fun AppSettingsScreen(
             }
 
             item(key = "remember_devices") {
-                SettingSwitch(
+                PlainSwitchRow(
                     title = stringResource(Res.string.id_remember_hardware_devices),
                     checked = rememberHardwareDevices,
                     onCheckedChange = autoSaveOnBooleanChange(viewModel.rememberHardwareDevices),
@@ -280,7 +281,7 @@ fun AppSettingsScreen(
 
             if (showPriceOnLockScreen) {
                 item(key = "lock_screen_price") {
-                    SettingSwitch(
+                    PlainSwitchRow(
                         title = stringResource(Res.string.zeni_price_on_lock_screen),
                         subtitle = stringResource(Res.string.zeni_price_on_lock_screen_detail),
                         checked = priceOnLockScreen,
@@ -293,9 +294,9 @@ fun AppSettingsScreen(
             }
 
             item(key = "testnet") {
-                SettingSwitch(
+                PlainSwitchRow(
                     title = stringResource(Res.string.id_enable_testnet),
-                    subtitle = stringResource(Res.string.id_allow_testnet_wallets),
+                    subtitle = if (testnetEnabled) stringResource(Res.string.id_allow_testnet_wallets) else null,
                     checked = testnetEnabled,
                     onCheckedChange = autoSaveOnBooleanChange(viewModel.testnetEnabled),
                     testTag = "enable_testnet_switch"
@@ -304,23 +305,21 @@ fun AppSettingsScreen(
 
             if (viewModel.experimentalFeatureEnabled) {
                 item(key = "experimental") {
-                    SettingSwitch(
+                    PlainSwitchRow(
                         title = stringResource(Res.string.id_enable_experimental_features),
                         subtitle = stringResource(Res.string.id_experimental_features_might),
                         checked = experimentalFeaturesEnabled,
                         onCheckedChange = autoSaveOnBooleanChange(viewModel.experimentalFeaturesEnabled),
-                        testTag = "experimental_switch",
-                        subtitleMaxLines = 4
+                        testTag = "experimental_switch"
                     )
                 }
             }
 
             if (viewModel.analyticsFeatureEnabled) {
                 item(key = "analytics") {
-                    SettingsItem(
+                    PlainSettingRow(
                         title = stringResource(Res.string.id_help_us_improve),
                         subtitle = stringResource(Res.string.id_enable_limited_usage_data),
-                        subtitleMaxLines = 4,
                         rightContent = {
                             MmdSwitch(
                                 checked = analyticsEnabled,
@@ -344,7 +343,7 @@ fun AppSettingsScreen(
             }
 
             item(key = "language") {
-                SettingsItem(
+                PlainSettingRow(
                     title = stringResource(Res.string.id_language),
                     subtitle = languageValue,
                     onClick = {
@@ -356,7 +355,7 @@ fun AppSettingsScreen(
 
             if (darkModeAvailable) {
                 item(key = "dark") {
-                    SettingSwitch(
+                    PlainSwitchRow(
                         title = stringResource(Res.string.zeni_settings_dark),
                         checked = darkModeOn(),
                         onCheckedChange = { setDarkModeOn(it) },
@@ -365,7 +364,7 @@ fun AppSettingsScreen(
             }
 
             item(key = "enhanced_privacy") {
-                SettingSwitch(
+                PlainSwitchRow(
                     title = stringResource(Res.string.id_enhanced_privacy),
                     subtitle = stringResource(Res.string.id_use_secure_display_and_screen),
                     checked = enhancedPrivacyEnabled,
@@ -376,7 +375,7 @@ fun AppSettingsScreen(
 
             if (enhancedPrivacyEnabled) {
                 item(key = "screen_lock") {
-                    SettingsItem(
+                    PlainSettingRow(
                         title = stringResource(Res.string.id_screen_lock),
                         content = {
                             // We want to react on tap/press on TextField to show menu
@@ -428,7 +427,7 @@ fun AppSettingsScreen(
             }
 
             item(key = "electrum") {
-                SettingSwitch(
+                PlainSwitchRow(
                     title = stringResource(Res.string.id_personal_electrum_server),
                     subtitle = stringResource(Res.string.id_use_your_own_server),
                     checked = electrumNodeEnabled,
@@ -449,7 +448,7 @@ fun AppSettingsScreen(
             }
 
             item(key = "gap_limit") {
-                SettingSwitch(
+                PlainSwitchRow(
                     title = stringResource(Res.string.id_custom_server_gap_limit),
                     subtitle = stringResource(Res.string.id_number_of_unused_addresses_to_scan),
                     checked = customGapLimitEnabled,
@@ -460,7 +459,7 @@ fun AppSettingsScreen(
 
             if (customGapLimitEnabled) {
                 item(key = "gap_limit_value") {
-                    SettingsItem(
+                    PlainSettingRow(
                         title = stringResource(Res.string.id_address_scan_limit),
                         content = {
                             MmdTextField(
